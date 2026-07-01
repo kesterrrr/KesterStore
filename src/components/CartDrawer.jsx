@@ -1,7 +1,9 @@
+import "./CartDrawer.css";
+
 function CartDrawer({ cartItems, onRemove, onClose, totalPrice }) {
   return (
     <div className="cart-overlay" onClick={onClose}>
-      <div className="cart-drawer" onClick={e => e.stopPropagation()}>
+      <div className="cart-drawer" onClick={(e) => e.stopPropagation()}>
         <div className="cart-header">
           <h2>Your Cart</h2>
           <button onClick={onClose}>✕</button>
@@ -23,17 +25,14 @@ function CartDrawer({ cartItems, onRemove, onClose, totalPrice }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {cartItems.map(item => (
-                    <tr key={item.name}>
+                  {cartItems.map((item) => (
+                    <tr key={item.id}>
                       <td>{item.name}</td>
                       <td>{item.quantity}</td>
                       <td>₱{item.price.toFixed(2)}</td>
                       <td>₱{(item.price * item.quantity).toFixed(2)}</td>
                       <td>
-                        <button
-                          className="cart-delete-btn"
-                          onClick={() => onRemove(item.name)}
-                        >
+                        <button className="cart-delete-btn" onClick={() => onRemove(item.id)}>
                           🗑
                         </button>
                       </td>
